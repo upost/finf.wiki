@@ -1,0 +1,71 @@
+Documentation of supported words
+
++
+-
+*
+/
+.
+stk
+swap
+dup
+words
+drop
+=
+negate
+delay
+digwrite
+pinmode
+dis - disasm
+if
+else
+then
+begin
+until
+emit
+freemem
+digread
+analogread
+analogwrite
+>
+auto - stores a value in the first (0th) position in the EEPROM. On start of FINF,  if that value == 1, assumes the text in the EEPROM is a program, and then loads and executes that text.
+in - set pin to digital read
+out -  set pin to digital write
+on - turn digital pin on
+off - turn digital pin off
+relay - add RELAY_BASE_PIN to the number on the stack in order to get the right pin number
+led - the LED pin number (13)
+pwm - set PWM on pin
+reset - reset the arduino board
+load - load from eeprom: executes the text in the EEPROM. Text starts at the 1st postition. 0th positions indicates whether to autoload on device start.
+save - save to eeprom: reads text from Serial into the EEPROM. ^Z quits
+list - list eeprom: outputs the text in the EEPROM to the serial device.
+erase - erase eeprom:  erases all text in the EEPROM. Does this by putting a 0 in position 1. All other trxt is preserved.
+! - store: ( value address "!" -- ) Implements the FORTH "!" opcode. Stores value in SRAM.
+@ - fetch:  ( address "@" -- memory-location-contents-as-int ) implements the FORTH "@" opcode. Pulls SRAM address-value to the stack.
+? - fetch and print: ( address "?" -- ) prints the value stored in an address
+var or variable - ( "var or variable" varname -- ) creates a variable of name "varname". "var" or "variable" both execute this.
+e! - eeprom store: ( value eeprom-address "e!" -- ) stores an integer in an EEPROM address
+e@ - eeprom fetch: ( eeprom-address "e@" -- eeprom-address-contents ) gets the value of the EEPROM location, and puts it on the stack. 
+e? - eeprom fetch and print: ( eeprom-address "e?" -- ) prints the value at the given EEPROM address
+key - waits for a keypress and stores the value on the stack
+step - ( steps direction port 'step' -- ) run a stepper motor attached to an AdaFruit MShield
+motor - ( speed direction port 'motor' -- ) run a DC motor attached to an AdaFruit MShield. Directions are 1,2, motors are 1-4.
+forward - ( speed motor_bank 'forward' -- ) on an AdaFruit MShield, start both DC motors on the specified bank running so that a skid-steer two motor robot would move forward.
+back - ( speed motor_bank 'back' -- )  on an AdaFruit MShield, start both DC motors on the specified bank running so that a skid-steer two motor robot would move backward.
+turn - ( direction speed motor_bank 'turn' -- )  on an AdaFruit MShield, start both DC motors on the specified bank running so that a skid-steer two motor robot would turn in the specified direction.
+stop - ( motor_bank 'stop' -- ) stop both motors attached to the specified bank of an AdaFruit MShield.
+pad - ( "pad" -- pad-address ) if area for the PAD has not been allocated, allocate PAD_LENGTH bytes. Return the location on the stack.
+const - define const: ( value "const" constname ) define a constant of value "value" and name "constname"
+readln - ( memory-address max-length "readln" -- bytes-received ) read from the serial port into the memory locaiton specified, until max-length bytes are received, or carriage return or line feed are received.
+print - ( mwmory-address "print" -- ) prints the contents of a memory location to the serial port
+move -  ( source-address target-address length "move" -- ) executes memmove
+strlen - ( memory-address "strlen" -- ) executes strlen
+
+NOTICE: the motor commands are currently commented out in version 0.1.7u
+
+## Examples
+
+`led out`
+`led on`
+`led off`
+
