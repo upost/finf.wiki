@@ -1,9 +1,13 @@
 # Documentation of supported words
 
 `+`
+
 `-`
+
 `*`
+
 `/`
+
 `.`
 `stk`
 `swap`
