@@ -129,3 +129,24 @@ NOTICE: the motor commands are currently commented out in version 0.1.7u
 `led on`
 `led off`
 
+## notes
+
+`0 if then` causes a problem
+ 
+## plans
+
+support for additional Arduino functions:
+
+micros() millis() tone() noTone() 
+delayMicroseconds()
+random()
+attachInterrupt()
+serial i/o
+
+SPI
+LCD
+SD
+TFT
+I²C
+
+
