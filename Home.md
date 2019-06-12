@@ -80,13 +80,13 @@
 
 `erase` - erase eeprom:  erases all text in the EEPROM. Does this by putting a 0 in position 1. All other trxt is preserved.
 
-`!` - store: ( value address "!" -- ) Implements the FORTH "!" opcode. Stores value in SRAM.
+`!` - store: ( value address/variable "!" -- ) Implements the FORTH "!" opcode. Stores value in SRAM. You can use a variable name here if defined with the word "variable"
 
-`@` - fetch:  ( address "@" -- memory-location-contents-as-int ) implements the FORTH "@" opcode. Pulls SRAM address-value to the stack.
+`@` - fetch:  ( address/variable "@" -- memory-location-contents-as-int ) implements the FORTH "@" opcode. Pulls SRAM address-value to the stack. You can use a variable name here.
 
-`?` - fetch and print: ( address "?" -- ) prints the value stored in an address
+`?` - fetch and print: ( address/variable "?" -- ) prints the value stored in an address
 
-`var or variable` - ( "var or variable" varname -- ) creates a variable of name "varname". "var" or "variable" both execute this.
+`var or variable` - ( "var or variable" varname -- ) creates a variable of name "varname". "var" or "variable" both execute this. Choose short variable names because memory is limited
 
 `e!` - eeprom store: ( value eeprom-address "e!" -- ) stores an integer in an EEPROM address
 
