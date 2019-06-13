@@ -1,26 +1,26 @@
 # Documentation of supported words
 
-`+`
+`+` - Standard Forth, adds the two values from the stack and pushes the result.
 
-`-`
+`-` - see above
 
-`*`
+`*` - see above
 
-`/`
+`/` - see above
 
-`.`
+`.` - pulls the top value from the stack and writes it to Serial
 
 `stk`
 
-`swap`
+`swap` - swaps the top two values on the stack
 
-`dup`
+`dup` - duplicates the top value on the stack
 
-`words`
+`words` - shows available words in the dictionary
 
-`drop`
+`drop` - removes top value from the stack
 
-`=`
+`=` - adds 1 to the stack if the top two values are equal, 0 else
 
 `negate`
 
@@ -129,30 +129,33 @@ NOTICE: the motor commands are currently commented out in version 0.1.7u
 `led on`
 `led off`
 
-## notes
+## Notes
 
-`0 if then` causes a problem
+* `0 if then` causes a problem
+* check the hardware support of your Arduino. For example, the Nano (or Nano clones) cannot use the PWM on the onboard LED, so `127 13 pwm` won't dim the LED.
  
-## plans
+## Roadmap
 
 support for additional Forth words:
 
-and
-or
-0=
+* and
+* or
+* 0=
 
 support for additional Arduino functions:
 
-micros() millis() tone() noTone() 
-delayMicroseconds()
-random()
-attachInterrupt()
-serial i/o
+* micros() millis()
+* tone() noTone() 
+* delayMicroseconds()
+* random()
+* attachInterrupt()
+* serial i/o
 
-SPI
-LCD
-SD
-TFT
-I²C
+support for Arduino libraries:
+* SPI
+* LCD
+* SD
+* TFT
+* I²C
 
 
