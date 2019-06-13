@@ -24,35 +24,35 @@
 
 `negate`
 
-`delay`
+`delay` - pulls the top value from the stack and delays execution for that many milliseconds
 
-`digwrite`
+`digwrite` - writes data to an IO pin. Syntax is: `1 13 digwrite` 
 
-`pinmode`
+`pinmode` - sets pinmode to in or out
 
 `dis` - disasm
 
-`if`
+`if` - Standard Forth
 
-`else`
+`else` - Standard Forth
 
-`then`
+`then` - Standard Forth
 
-`begin`
+`begin` - Standard Forth
 
-`until`
+`until` - Standard Forth
+
+`>` - Standard Forth (use negate if you need to check for "less than")
 
 `emit`
 
 `freemem`
 
-`digread`
+`digread` - reads value from a pin and puts it onto the stack, i.e. `11 digread` reads from pin 11.
 
-`analogread`
+`analogread` - reads analog value from a pin (using A/D-converter) and puts it onto the stack, i.e. `11 analogread` reads from pin 11.
 
-`analogwrite`
-
-`>`
+`analogwrite` - writes analog value (PWM) to a pin. Note that not all Arduino models support this on all pins.
 
 `auto` - stores a value in the first (0th) position in the EEPROM. On start of FINF,  if that value == 1, assumes the text in the EEPROM is a program, and then loads and executes that text.
 
@@ -60,15 +60,15 @@
 
 `out` -  set pin to digital write
 
-`on` - turn digital pin on
+`on` - write 1 to a pin
 
-`off` - turn digital pin off
+`off` - write 0 to a pin
 
 `relay` - add RELAY_BASE_PIN to the number on the stack in order to get the right pin number
 
 `led` - the LED pin number (13)
 
-`pwm` - set PWM on pin
+`pwm` - set PWM on pin (same as analogwrite)
 
 `reset` - reset the arduino board
 
