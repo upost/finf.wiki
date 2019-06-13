@@ -10,6 +10,12 @@
 
 `.` - pulls the top value from the stack and writes it to Serial
 
+`and` - Standard Forth (added in 0.1.8)
+
+`or` - Standard Forth (added in 0.1.8)
+
+`0=` - Standard Forth (added in 0.1.8)
+
 `stk`
 
 `swap` - swaps the top two values on the stack
@@ -71,6 +77,16 @@
 `pwm` - set PWM on pin (same as analogwrite)
 
 `reset` - reset the arduino board
+
+`random` - add max to stack, then this pushes random number from 0 to max-1  (added in 0.1.8)
+
+`millis` - pushes milliseconds since start to the stack. Note this is an int, so this overflows from +32767 to -32768 each ~65.5 seconds (added in 0.1.8)
+
+`micros` - microseconds since start as signed int, so this overflows from +32767 to -32768 each ~65.5 milliseconds (added in 0.1.8)
+
+`tone` - ( freq pin "tone" -- ) plays tone of frequency on pin (added in 0.1.8)
+
+`notone` - ( pin "notone" --) stops playing tone (added in 0.1.8)
 
 `load` - load from eeprom: executes the text in the EEPROM. Text starts at the 1st postition. 0th positions indicates whether to autoload on device start.
 
