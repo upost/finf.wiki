@@ -135,6 +135,12 @@ NOTICE: the motor commands are currently commented out in version 0.1.7u
  
 ## plans
 
+support for additional Forth words:
+
+and
+or
+0=
+
 support for additional Arduino functions:
 
 micros() millis() tone() noTone() 
