@@ -32,7 +32,7 @@
 
 `delay` - pulls the top value from the stack and delays execution for that many milliseconds
 
-`digwrite` - writes data to an IO pin. Syntax is: `1 13 digwrite` 
+`digwrite` - writes data to an IO pin. Syntax is: `1 13 digwrite`, so the pin number is last on the stack. 
 
 `pinmode` - sets pinmode to in or out
 
@@ -56,7 +56,7 @@
 
 `digread` - reads value from a pin and puts it onto the stack, i.e. `11 digread` reads from pin 11.
 
-`analogread` - reads analog value from a pin (using A/D-converter) and puts it onto the stack, i.e. `11 analogread` reads from pin 11.
+`analogread` - reads analog value from a channel (using A/D-converter) and puts it onto the stack, i.e. `0 analogread` reads from channel 0 (which is hopefully connected to pin A0).
 
 `analogwrite` - writes analog value (PWM) to a pin. Note that not all Arduino models support this on all pins.
 
@@ -147,23 +147,13 @@ NOTICE: the motor commands are currently commented out in version 0.1.7u
 
 ## Notes
 
-* `0 if then` causes a problem
-* check the hardware support of your Arduino. For example, the Nano (or Nano clones) cannot use the PWM on the onboard LED, so `127 13 pwm` won't dim the LED.
+* check the hardware support of your Arduino. For example, the Nano (or Nano clones) cannot use the PWM on the onboard LED, so `127 13 pwm` won't dim the LED as you might expect.
  
 ## Roadmap
 
-support for additional Forth words:
-
-* and
-* or
-* 0=
-
 support for additional Arduino functions:
 
-* micros() millis()
-* tone() noTone() 
 * delayMicroseconds()
-* random()
 * attachInterrupt()
 * serial i/o
 
