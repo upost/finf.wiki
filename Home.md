@@ -78,7 +78,7 @@
 
 `reset` - reset the arduino board
 
-`rnd` - random generator. Example: `100 rnd` adds a random number 0..99 to stack  (added in 0.1.8)
+`rnd` - random generator. Example: `100 rnd` adds a random number 0..99 to stack  (added in 0.1.8, fixed in 0.2.1)
 
 `millis` - pushes milliseconds since start to the stack. Note this is an int, so this overflows from +32767 to -32768 each ~65.5 seconds (added in 0.1.8)
 
@@ -137,8 +137,6 @@
 `strlen` - ( memory-address "strlen" -- ) executes strlen
 
 
-NOTICE: the motor commands are currently commented out in version 0.1.7u
-
 ## Examples
 
 `led out`
@@ -148,6 +146,7 @@ NOTICE: the motor commands are currently commented out in version 0.1.7u
 ## Notes
 
 * check the hardware support of your Arduino. For example, the Nano (or Nano clones) cannot use the PWM on the onboard LED, so `127 13 pwm` won't dim the LED as you might expect.
+* Terminal line length is limited to 128-2=126. So if you have more to tell, it's not possible on one line. Defining a word works over multiple lines.
  
 ## Roadmap
 
