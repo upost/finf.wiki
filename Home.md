@@ -34,7 +34,7 @@
 
 `digwrite` - writes data to an IO pin. Syntax is: `1 13 digwrite`, so the pin number is last on the stack. 
 
-`pinmode` - sets pinmode to in or out
+`pinmode` - sets pinmode to in or out, Syntax is `1 3 pinmode` to set pin 3 to 
 
 `dis` - disasm
 
