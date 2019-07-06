@@ -78,7 +78,7 @@
 
 `reset` - reset the arduino board
 
-`random` - add max to stack, then this pushes random number from 0 to max-1  (added in 0.1.8)
+`rnd` - random generator. Example: `100 rnd` adds a random number 0..99 to stack  (added in 0.1.8)
 
 `millis` - pushes milliseconds since start to the stack. Note this is an int, so this overflows from +32767 to -32768 each ~65.5 seconds (added in 0.1.8)
 
