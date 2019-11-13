@@ -137,11 +137,6 @@
 `strlen` - ( memory-address "strlen" -- ) executes strlen
 
 
-## Examples
-
-`led out`
-`led on`
-`led off`
 
 ## Notes
 
