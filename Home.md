@@ -104,7 +104,7 @@
 
 `var or variable` - ( "var or variable" varname -- ) creates a variable of name "varname". "var" or "variable" both execute this. Choose short variable names because memory is limited
 
-`e!` - eeprom store: ( value eeprom-address "e!" -- ) stores an integer in an EEPROM address
+`e!` - eeprom store: ( value eeprom-address "e!" -- ) stores an integer in an EEPROM address. EEPROM size is for example 1 KB on Arduino Nano. Make sure you don't overwrite the program source you saved in EEPROM. Remember that EEPROM can wear off if written too often.
 
 `e@` - eeprom fetch: ( eeprom-address "e@" -- eeprom-address-contents ) gets the value of the EEPROM location, and puts it on the stack.
 
